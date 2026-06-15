@@ -1,0 +1,14 @@
+.venv
+dist
+extra
+__pycache__
+.env
+python
+
+# vscode
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+py_32.zip

@@ -1,0 +1,25 @@
+name: Build Python artifacts
+description: Builds the python distributions with uv.
+inputs:
+  python-version:
+    description: Python version to use
+    required: false
+    default: "3.11"
+runs:
+  using: composite
+  steps:
+    - name: Set up Python (uv)
+      uses: astral-sh/setup-uv@v7.2.0
+      with:
+        enable-cache: "true"
+        restore-cache: "true"
+        python-version: ${{ inputs.python-version }}
+
+    - name: Build sdist + wheel
+      shell: bash
+      run: |
+        uv build --sdist --wheel
+
+    - name: List dist
+      shell: bash
+      run: ls -l dist || { echo '::error::dist directory missing'; exit 1; }
